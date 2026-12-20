@@ -111,7 +111,7 @@ test('la página principal sirve el HTML con la carta sellada, la tarjeta, el 20
   assert.match(html, /<canvas class="confetti" id="confetti" aria-hidden="true" hidden><\/canvas>/);
   assert.doesNotMatch(html, /streamer/i);
   assert.match(html, /id="openLetter"[^>]*aria-label="Abrir la carta/);
-  assert.match(html, /src="\/assets\/purity-seal\.png"/);
+  assert.match(html, /src="img\/Sello_de_Pureza\.webp"/);
   assert.match(html, /id="burst"/);
   assert.match(html, /id="packBurst"/);
   assert.match(html, /id="sprite-lily"/);
@@ -126,8 +126,8 @@ test('la página principal sirve el HTML con la carta sellada, la tarjeta, el 20
   assert.match(html, /Desliza hacia abajo/);
   const collageItems = html.match(/class="collage__item"/g) ?? [];
   assert.equal(collageItems.length, 25, 'El collage debe tener 25 imágenes');
-  assert.match(html, /src="\/assets\/collage\/foto-01\.webp"/);
-  assert.match(html, /src="\/assets\/collage\/foto-25\.webp"/);
+  assert.match(html, /src="img\/08813cf7-10f1-400f-b364-600c76ec1e97\.jpeg"/);
+  assert.match(html, /src="img\/e8761262-a134-49bb-b67a-5d8e15150f7b\.jpeg"/);
   assert.match(html, /id="ageNumber">20</);
   assert.match(html, /id="closeCard"[^>]*aria-label="Cerrar tarjeta"/);
   assert.match(html, /href="\/styles\.css\?v=[0-9a-f]{10}"/);
