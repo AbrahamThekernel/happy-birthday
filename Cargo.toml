@@ -1,0 +1,12 @@
+[package]
+name = "happy-birthday"
+version = "1.0.0"
+edition = "2021"
+description = "Servidor y API para la tarjeta de cumpleaños de Anciana"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 2
+strip = true

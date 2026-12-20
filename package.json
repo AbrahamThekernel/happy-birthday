@@ -1,0 +1,17 @@
+{
+  "name": "happy-birthday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Feliz Cumpleaños Anciana · 20 — tarjeta web con Rust, JavaScript, Node.js y CSS",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && cargo run --release",
+    "serve": "cargo run --release",
+    "check": "node --check web/app.js && node --check scripts/build.mjs && node --check tests/server.test.mjs && cargo test",
+    "test": "npm run build && cargo build --release && node --test tests/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
