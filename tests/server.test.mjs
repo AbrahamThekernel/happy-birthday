@@ -130,8 +130,8 @@ test('la página principal sirve el HTML con la carta sellada, la tarjeta, el 20
   assert.match(html, /src="img\/e8761262-a134-49bb-b67a-5d8e15150f7b\.jpeg"/);
   assert.match(html, /id="ageNumber">20</);
   assert.match(html, /id="closeCard"[^>]*aria-label="Cerrar tarjeta"/);
-  assert.match(html, /href="\/styles\.css\?v=[0-9a-f]{10}"/);
-  assert.match(html, /src="\/app\.js\?v=[0-9a-f]{10}"/);
+  assert.match(html, /href="styles\.css\?v=[0-9a-f]{10}"/);
+  assert.match(html, /src="app\.js\?v=[0-9a-f]{10}"/);
   assert.doesNotMatch(html, /__(STYLES|SCRIPT)_URL__/);
 });
 
@@ -186,7 +186,7 @@ test('el JavaScript usa la API y dibuja la lluvia de confeti de 5 segundos', asy
   assert.match(res.headers['content-type'], /^text\/javascript; charset=utf-8/);
 
   const js = res.body.toString('utf8');
-  assert.match(js, /fetch\('\/api\/birthday'/);
+  assert.match(js, /fetch\('api\/birthday'/);
   assert.match(js, /launchConfetti/);
   assert.match(js, /CONFETTI_DURATION = 5000/);
   assert.match(js, /getContext\('2d'/);
@@ -231,20 +231,23 @@ test('sirve las fuentes locales woff2', async () => {
   assert.equal(res.body.subarray(0, 4).toString('ascii'), 'wOF2');
 });
 
-test('sirve el sello de pureza como PNG', async () => {
-  const res = await request('img/purity-seal.png');
+test('sirve el sello de pureza como WebP', async () => {
+  const res = await request('/img/Sello_de_Pureza.webp');
   assert.equal(res.status, 200);
-  assert.match(res.headers['content-type'], /^image\/png/);
-  assert.equal(res.body.subarray(1, 4).toString('ascii'), 'PNG');
+  assert.match(res.headers['content-type'], /^image\/webp/);
+  assert.equal(res.body.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(res.body.subarray(8, 12).toString('ascii'), 'WEBP');
 });
 
-test('sirve las imágenes del collage como WebP', async () => {
-  for (const pathname of ['img/foto-01.webp', 'img/foto-25.webp']) {
+test('sirve las imágenes del collage', async () => {
+  for (const pathname of [
+    '/img/08813cf7-10f1-400f-b364-600c76ec1e97.jpeg',
+    '/img/e8761262-a134-49bb-b67a-5d8e15150f7b.jpeg',
+  ]) {
     const res = await request(pathname);
     assert.equal(res.status, 200);
-    assert.match(res.headers['content-type'], /^image\/webp/);
-    assert.equal(res.body.subarray(0, 4).toString('ascii'), 'RIFF');
-    assert.equal(res.body.subarray(8, 12).toString('ascii'), 'WEBP');
+    assert.match(res.headers['content-type'], /^image\/jpeg/);
+    assert.ok(res.body.length > 1000);
   }
 });
 

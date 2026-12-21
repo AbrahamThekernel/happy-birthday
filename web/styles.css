@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Cormorant Garamond";
-  src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  src: url("fonts/cormorant-garamond-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 500 700;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Cormorant Garamond";
-  src: url("/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+  src: url("fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
   font-style: italic;
   font-weight: 500 700;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Cinzel Decorative";
-  src: url("/fonts/cinzel-decorative-900-latin.woff2") format("woff2");
+  src: url("fonts/cinzel-decorative-900-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 900;
   font-display: swap;

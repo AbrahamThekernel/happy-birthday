@@ -110,8 +110,8 @@ async function build() {
   const previousLength = Buffer.byteLength(html);
 
   html = html
-    .replaceAll(STYLES_TOKEN, `/styles.css?v=${manifest.files['styles.css']}`)
-    .replaceAll(SCRIPT_TOKEN, `/app.js?v=${manifest.files['app.js']}`);
+    .replaceAll(STYLES_TOKEN, `styles.css?v=${manifest.files['styles.css']}`)
+    .replaceAll(SCRIPT_TOKEN, `app.js?v=${manifest.files['app.js']}`);
 
   await writeFile(indexPath, html, 'utf8');
   const htmlBuffer = Buffer.from(html, 'utf8');

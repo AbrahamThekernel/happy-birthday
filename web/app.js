@@ -124,7 +124,7 @@ function setState(nextState) {
 
 async function fetchBirthday() {
   try {
-    const response = await fetch('/api/birthday', {
+    const response = await fetch('api/birthday', {
       headers: { Accept: 'application/json' },
       cache: 'no-store',
     });
@@ -145,7 +145,7 @@ async function fetchBirthday() {
       age: Number.isFinite(age) && age > 0 ? age : FALLBACK_DATA.age,
     };
   } catch (error) {
-    console.warn('No se pudo consultar /api/birthday; se usan los datos locales.', error);
+    console.warn('No se pudo consultar api/birthday; se usan los datos locales.', error);
     return { ...FALLBACK_DATA };
   }
 }
